@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: terabox-telegram-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: DATA_DIR
+        value: /var/data
+      - key: WEBAPP_LOGO_URL
+        sync: false
+      - key: ADMIN_USERNAME
+        value: animefreeking
+      - key: TERABOX_API_TOKEN
+        sync: false
+      - key: MAX_PARALLEL
+        value: "2"
+      - key: CLONE_LIMIT
+        value: "3"
+      - key: DL_CONNECTIONS
+        value: "8"
+    disk:
+      name: terabox-data
+      mountPath: /var/data
+      sizeGB: 1
